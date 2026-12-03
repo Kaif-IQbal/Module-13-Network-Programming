@@ -96,29 +96,26 @@ public class MainController implements Initializable {
 
 
 
+
     @FXML
     void startServer(ActionEvent event) {
-        Stage stage = new Stage();
-        Group root = new Group();
-        Label lb11 = new Label("Server");
-        lb11.setLayoutX(100);
-        lb11.setLayoutY(100);
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("server-view.fxml")
+            );
 
-        lb12 = new Label("info");
-        lb12.setLayoutX(100);
-        lb12.setLayoutY(200);
-        root.getChildren().addAll(lb11, lb12);
-        Scene scene = new Scene(root, 600, 350);
-        stage.setScene(scene);
-        lb12.setText("Server is running and waiting for a client...");
+            Parent root = loader.load();
 
-        stage.setTitle("Server");
-        stage.show();
+            Stage stage = new Stage();
+            stage.setTitle("Server Chat");
+            stage.setScene(new Scene(root, 467, 372));
+            stage.show();
 
-
-        new Thread(this::runServer).start();
-
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
+
 
     String message;
 
@@ -170,36 +167,26 @@ public class MainController implements Initializable {
     }
 
 
+
     @FXML
     void startClient(ActionEvent event) {
-        Stage stage = new Stage();
-        Group root = new Group();
-        Button connectButton = new Button("Connect to server");
-        connectButton.setLayoutX(100);
-        connectButton.setLayoutY(300);
-        connectButton.setOnAction(this::connectToServer);
-        // new Thread(this::connectToServer).start();
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("client-view.fxml")
+            );
 
-        Label lb11 = new Label("Client");
-        lb11.setLayoutX(100);
-        lb11.setLayoutY(100);
-        msgText = new TextField("msg");
-        msgText.setLayoutX(100);
-        msgText.setLayoutY(150);
+            Parent root = loader.load();
 
-        lb122 = new Label("info");
-        lb122.setLayoutX(100);
-        lb122.setLayoutY(200);
-        root.getChildren().addAll(lb11, lb122, connectButton, msgText);
+            Stage stage = new Stage();
+            stage.setTitle("Client Chat");
+            stage.setScene(new Scene(root, 467, 372));
+            stage.show();
 
-
-        Scene scene = new Scene(root, 600, 350);
-        stage.setScene(scene);
-        stage.setTitle("Client");
-        stage.show();
-
-
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
+
 
 
     private void connectToServer(ActionEvent event) {
